@@ -1,0 +1,26 @@
+<div>
+  <h1>Angular — Users (Connected to REST API)</h1>
+  <form (submit)="createUser($event)" style="margin-bottom:20px;">
+    <input [(ngModel)]="form.name" name="name" placeholder="Name" required />
+    <input [(ngModel)]="form.email" name="email" placeholder="Email" required />
+    <input [(ngModel)]="form.age" name="age" placeholder="Age" />
+    <input [(ngModel)]="form.position" name="position" placeholder="Position" />
+    <button type="submit">Create</button>
+  </form>
+
+  <p *ngIf="loading">Loading...</p>
+  <p *ngIf="error" style="color:red">{{ error }}</p>
+
+  <table *ngIf="users.length" border="1" cellpadding="8">
+    <thead><tr><th>Name</th><th>Email</th><th>Age</th><th>Position</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{u.name}}</td>
+        <td>{{u.email}}</td>
+        <td>{{u.age}}</td>
+        <td>{{u.position}}</td>
+        <td><button (click)="deleteUser(u._id || u.id)">Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
